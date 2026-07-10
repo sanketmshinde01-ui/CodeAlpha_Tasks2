@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Quote Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f4f4f4;
+}
+
+.container{
+    width:500px;
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+#quote{
+    font-size:22px;
+    font-style:italic;
+    margin-bottom:15px;
+    color:#444;
+}
+
+#author{
+    font-size:18px;
+    color:#777;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:6px;
+    background:#4CAF50;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Quote Generator</h1>
+
+    <p id="quote"></p>
+    <p id="author"></p>
+
+    <button onclick="newQuote()">New Quote</button>
+
+</div>
+
+<script>
+
+const quotes = [
+{
+    quote: "No matter how talented you are or naturally gifted you are, there's no substitute to hard work if you got to maintain standards.",
+    author: "Rohit Sharma"
+},
+
+{
+    quote: "The best way to predict the future is to create it.",
+    author: "Peter Drucker"
+},
+{
+    quote: "Success is not final, failure is not fatal.",
+    author: "Winston Churchill"
+},
+{
+    quote: "Dream big and dare to fail.",
+    author: "Norman Vaughan"
+},
+{
+    quote: "Believe you can and you're halfway there.",
+    author: "Theodore Roosevelt"
+},
+{
+    quote: "Do one thing every day that scares you.",
+    author: "Eleanor Roosevelt"
+},
+{
+    quote: "Stay hungry, stay foolish.",
+    author: "Steve Jobs"
+}
+];
+
+function newQuote()
+{
+    let randomIndex =
+        Math.floor(Math.random() * quotes.length);
+
+    document.getElementById("quote").innerHTML =
+        '"' + quotes[randomIndex].quote + '"';
+
+    document.getElementById("author").innerHTML =
+        "- " + quotes[randomIndex].author;
+}
+
+// Display random quote when page loads
+window.onload = newQuote;
+
+</script>
+
+</body>
+</html>
